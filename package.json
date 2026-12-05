@@ -1,0 +1,9 @@
+{
+  "name": "leadline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LeadLine: pilot car load board with Holo, a voice co-pilot.",
+  "scripts": { "test": "node --test test/api.test.mjs" },
+  "engines": { "node": ">=20" }
+}

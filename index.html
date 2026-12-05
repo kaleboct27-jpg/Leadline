@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeadLine | Load board and AI co-pilot for pilot car drivers</title>
+<meta name="description" content="LeadLine is a load board and voice co-pilot for pilot car (escort vehicle) drivers. Find lead, chase and height pole loads, have Holo read your permit, and get a Google Maps route link. Runs in your phone browser.">
+<meta name="theme-color" content="#07060f">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeadLine">
+<meta property="og:title" content="LeadLine | Load board and AI co-pilot for pilot car drivers">
+<meta property="og:description" content="Find loads, let Holo read your permit, and get a Google Maps route link. Built for pilot car drivers. Runs in your phone browser.">
+<meta property="og:image" content="/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeadLine | Load board and AI co-pilot for pilot car drivers">
+<meta name="twitter:description" content="Find loads, let Holo read your permit, and get a Google Maps route link.">
+<meta name="twitter:image" content="/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LeadLine","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","description":"Load board and AI voice co-pilot for pilot car (escort vehicle) drivers."}</script>
+<style>
+:root{--bg:#07060f;--bg2:#0d0b20;--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.07);--ln:rgba(255,255,255,.11);--tx:#eef0ff;--mu:#aab0d8;--am:#ffb400;--amd:#ff9a00;--vio:#6f55f5;--cy:#5ac8fa;--r:16px;--f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--am);color:#13141a;padding:10px 14px;border-radius:8px;z-index:100;font-weight:700}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,6,15,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;color:var(--mu);font-weight:500;font-size:15px}.nav ul a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font:700 16px var(--f);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.btn.pri{background:linear-gradient(135deg,#ffc83d,var(--am) 55%,var(--amd));color:#14110a}.btn.pri:hover{transform:translateY(-1px)}
+.btn.sec{border-color:var(--ln);background:var(--card);color:var(--tx)}.btn.sec:hover{border-color:rgba(255,255,255,.3)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:72px 0 64px;background:radial-gradient(70% 60% at 85% 10%,rgba(111,85,245,.3),transparent 65%),radial-gradient(50% 50% at 5% 40%,rgba(90,200,250,.12),transparent 65%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--ln);background:var(--card);border-radius:999px;font-size:14px;font-weight:600;color:var(--mu)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#4cf0a0}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:20px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),#a78bfa 45%,#f472b6 75%,var(--am));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mu);max-width:34em;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin:18px 0 0;font-size:14px;color:var(--mu)}
+.phones{position:relative;min-height:560px}
+.phone{position:absolute;width:min(270px,56%);border-radius:34px;padding:7px;background:#14122b;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5)}
+.phone img{border-radius:28px;width:100%}
+.phone.a{left:0;top:30px;transform:rotate(-3deg)}.phone.b{right:0;top:0;transform:rotate(3deg);z-index:2}
+/* sections */
+section{padding:84px 0}
+.alt{background:var(--bg2);border-block:1px solid var(--ln)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--am);margin:0 0 12px}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:800;margin:0 0 14px}
+.sub{color:var(--mu);font-size:19px;max-width:38em;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:26px}
+.card h3{margin:14px 0 8px;font-size:19px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mu);font-size:16px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(111,85,245,.35),rgba(255,180,0,.18));border:1px solid var(--ln);color:var(--am)}
+.ico svg{width:22px;height:22px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{position:relative;padding:26px;border-radius:var(--r);border:1px solid var(--ln);background:var(--card)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--am);color:#14110a;font-weight:800;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:19px}.step p{margin:0;color:var(--mu);font-size:16px}
+/* split */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.split .phone{position:relative;margin-inline:auto;width:min(310px,100%);transform:none}
+.checks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:var(--tx)}
+.checks svg{flex:none;width:22px;height:22px;color:#4cf0a0;margin-top:3px}
+.warn{display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(255,180,0,.5);background:rgba(255,180,0,.08);border-radius:var(--r);padding:18px 20px;margin-top:28px}
+.warn svg{flex:none;width:24px;height:24px;color:var(--am);margin-top:2px}.warn p{margin:0;font-size:16px}
+/* beta */
+.beta{text-align:center;border:1px solid var(--ln);border-radius:24px;padding:54px 24px;background:radial-gradient(80% 120% at 50% 0%,rgba(111,85,245,.28),transparent 70%),var(--card)}
+.beta p{color:var(--mu);max-width:34em;margin:0 auto 28px;font-size:19px}.beta .cta{justify-content:center}
+/* faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--ln);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--am);line-height:1;flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--mu)}
+/* footer */
+footer{padding:44px 0 56px;border-top:1px solid var(--ln);color:var(--mu);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{color:var(--tx)}
+.fine{margin:18px 0 0;font-size:13px;opacity:.8;width:100%}
+@media(max-width:900px){
+ .hero{padding:44px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:34px}
+ .phones{min-height:480px;max-width:440px;margin-inline:auto;width:100%}
+ .grid,.steps{grid-template-columns:1fr}
+ .split{grid-template-columns:1fr;gap:36px}.split .phone{order:-1}
+ section{padding:60px 0}.nav ul{display:none}.nav .btn{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="/" aria-label="LeadLine home"><img src="/icons/icon-192.png" width="34" height="34" alt="">LeadLine</a>
+ <ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#holo">Holo</a></li><li><a href="#faq">FAQ</a></li></ul>
+ <a class="btn pri" href="/app">Open the app</a>
+</div></header>
+
+<main id="main">
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="eyebrow"><i></i>Now in beta</span>
+  <h1>The load board and <em>co-pilot</em> built for pilot car drivers.</h1>
+  <p class="lead">Find lead, chase and height pole loads. Let Holo read your permit, then follow a Google Maps route built from the roads on it. All from your phone.</p>
+  <div class="cta"><a class="btn pri" href="/app">Open the app</a><a class="btn sec" href="#how">See how it works</a></div>
+  <p class="note">Runs in your phone browser. Nothing to download from an app store.</p>
+ </div>
+ <div class="phones" aria-hidden="false">
+  <div class="phone a"><img src="/img/app-board.webp" width="640" height="1385" alt="LeadLine load board showing open lead, chase and height pole loads with miles and pay" fetchpriority="high"></div>
+  <div class="phone b"><img src="/img/app-route.webp" width="640" height="1385" alt="Holo permit result with travel window, escort requirements and a Google Maps route link"></div>
+ </div>
+</div></div>
+
+<section id="features"><div class="wrap">
+ <p class="kicker">What you get</p>
+ <h2>Everything for the day's run, in one place.</h2>
+ <p class="sub">LeadLine puts the load board, your permit and your route in the same app, so you spend less time juggling paper, texts and map tabs.</p>
+ <div class="grid">
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>Load board</h3><p>Browse loads by position: lead, chase or height pole. See miles, rate per mile, total pay, pickup date and what each load requires.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Permit scanner</h3><p>Photograph an oversize permit. Holo pulls out dimensions, weight, travel window, escort rules and restrictions, and flags what to double-check.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-6-2V5l6 2 6-2 6 2v13l-6-2z"/><path d="M9 7v13M15 5v13"/></svg></div><h3>Google Maps route links</h3><p>Holo turns the towns and roads written on your permit into a Google Maps link with the stops in order. Tap it and your Maps app opens.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Voice co-pilot</h3><p>Talk to Holo hands-free. Ask for loads, open one on the map, accept a load, check your permit or set your availability.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Learns how you work</h3><p>Holo remembers your home base, states you run, certifications and minimum rate. You choose how chatty or to the point she is.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Driver community</h3><p>Share photos and see what other pilot car drivers are posting from the road.</p></div>
+ </div>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+ <p class="kicker">How it works</p>
+ <h2>From permit to route in a minute.</h2>
+ <p class="sub">No installs and no setup. Open LeadLine on your phone and start.</p>
+ <div class="steps">
+  <div class="step"><h3>Open and sign in</h3><p>Go to LeadLine in your phone browser. Add it to your home screen and it opens like an app.</p></div>
+  <div class="step"><h3>Scan your permit</h3><p>Take a photo of the permit, or all its pages. Holo reads it and shows what she found and what she could not read.</p></div>
+  <div class="step"><h3>Follow the route</h3><p>Tap the Google Maps link, or ask Holo out loud. Check it against the paper permit before you roll.</p></div>
+ </div>
+</div></section>
+
+<section id="holo"><div class="wrap split">
+ <div class="phone"><img src="/img/app-permit.webp" width="640" height="1385" alt="Holo reading a permit: dimensions, weight, load and permit number found" loading="lazy"></div>
+ <div>
+  <p class="kicker">Meet Holo</p>
+  <h2>She reads the fine print so you do not have to squint.</h2>
+  <p class="sub" style="margin-bottom:0">Holo is the AI co-pilot inside LeadLine. She reads permits, runs the app by voice, and learns how you like to work.</p>
+  <ul class="checks">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Width, height, length and weight pulled straight from the permit</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Travel window, curfews and escort requirements in plain language</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Restrictions listed, with things worth double-checking flagged</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>A Google Maps link that follows the stops written on your permit</li>
+  </ul>
+  <div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><p><strong>Always check the paper permit.</strong> Holo can make mistakes, and Google Maps does not know oversize or truck limits. Your permit route is the approved route. LeadLine is an aid, not a route survey.</p></div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap split" style="grid-template-columns:1.1fr .9fr">
+ <div>
+  <p class="kicker">On the road</p>
+  <h2>See every load on the map.</h2>
+  <p class="sub" style="margin-bottom:0">Open any load on the route map to see where it starts, where it ends and what is in between. Ask Holo to jump to a load and she will open it for you.</p>
+ </div>
+ <div class="phone"><img src="/img/app-map.webp" width="640" height="1385" alt="LeadLine route map showing a load route between two cities" loading="lazy"></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="beta">
+  <p class="kicker">Beta</p>
+  <h2>Try LeadLine while it is free.</h2>
+  <p>We are in beta and still building. Beta drivers get a say in what we build next, and will hear about pricing before it is announced.</p>
+  <div class="cta"><a class="btn pri" href="/app">Open the app</a></div>
+ </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+ <p class="kicker">Questions</p>
+ <h2>Good to know.</h2>
+ <div class="faq" style="margin-top:34px">
+  <details><summary>Do I need to download an app?</summary><p>No. LeadLine runs in your phone browser. On iPhone use Share, then Add to Home Screen. On Android use the browser menu, then Add to Home screen or Install app. It then opens full screen like an app.</p></details>
+  <details><summary>Are the loads real?</summary><p>While we are in beta, the loads you see are sample loads that show how the board works. Posting real loads is something we are building next, and beta drivers will help shape it.</p></details>
+  <details><summary>How accurate is Holo?</summary><p>Holo reads permit photos with AI, and it can make mistakes. She tells you when text was hard to read. Always check the paper permit for anything safety critical.</p></details>
+  <details><summary>Does Google Maps know about oversize or truck restrictions?</summary><p>No. The Maps link follows the towns and roads written on your permit, but Maps may pick its own roads between stops. Follow your permit route. The link is a guide, not an approved route.</p></details>
+  <details><summary>What happens to my permit photos?</summary><p>Photos are sent securely to our AI provider to be read and are not posted anywhere. Details are in our <a href="/privacy">Privacy Policy</a>.</p></details>
+  <details><summary>How much will it cost?</summary><p>It is free during the beta. We will announce pricing before the beta ends, and we will tell beta drivers first.</p></details>
+ </div>
+</div></section>
+
+<section><div class="wrap" style="text-align:center">
+ <h2>Ready to run smarter?</h2>
+ <p class="sub" style="margin-inline:auto">Open LeadLine on your phone and scan your next permit.</p>
+ <div class="cta" style="justify-content:center"><a class="btn pri" href="/app">Open the app</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <a class="brand" href="/"><img src="/icons/icon-192.png" width="30" height="30" alt="">LeadLine</a>
+ <nav aria-label="Footer"><a href="/app">Open the app</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+ <p class="fine">&copy; 2026 LeadLine. LeadLine and Holo are aids for pilot car drivers and do not replace your permit, your state's rules, or your own judgment.</p>
+</div></footer>
+</body>
+</html>
