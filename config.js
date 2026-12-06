@@ -9,5 +9,6 @@ export async function GET() {
     priceLabel: env("PRICE_LABEL", "$9.99 per month"),
     trialDays: Number(env("TRIAL_DAYS", "7")) || 0,
     demo: !!env("DEMO_PASSCODE"),
+    beta: env("BETA_OPEN") === "1",
   });
 }

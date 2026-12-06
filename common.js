@@ -61,6 +61,7 @@ export async function getUser(request) {
 // Does this driver have an active subscription (or a free pass)?
 export async function isSubscribed(user) {
   if (user.demo) return true;
+  if (env("BETA_OPEN") === "1") return true; // free beta: any signed-in driver counts as subscribed
   const free = env("FREE_EMAILS").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
   if (free.includes(user.email)) return true;
   const r = await sb(`/rest/v1/profiles?user_id=eq.${user.id}&select=status,current_period_end`);

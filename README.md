@@ -1,3 +1,5 @@
+**Want accounts working for the free beta? Follow ACCOUNTS_SETUP.md first.**
+
 # Website + app layout
 
 - `/` is the public website (public/index.html). It needs no keys, so it works the moment Vercel deploys it.

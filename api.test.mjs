@@ -236,3 +236,16 @@ test("demo: config tells the app test mode is on", async () => {
   process.env.DEMO_PASSCODE = "x"; assert.equal((await (await cfg.GET()).json()).demo, true); delete process.env.DEMO_PASSCODE;
   assert.equal((await (await cfg.GET()).json()).demo, false);
 });
+
+test("free beta: BETA_OPEN lets any signed-in driver use Holo without a subscription", async () => {
+  reset();
+  assert.equal((await tts.POST(req("/api/tts", { token: "tokB", body: { text: "hi" } }))).status, 402);
+  process.env.BETA_OPEN = "1";
+  try {
+    const j = await (await me.GET(req("/api/me", { method: "GET", token: "tokB" }))).json();
+    assert.equal(j.subscribed, true); assert.equal(j.status, "beta");
+    assert.equal((await tts.POST(req("/api/tts", { token: "tokB", body: { text: "hi" } }))).status, 200);
+    assert.equal((await tts.POST(req("/api/tts", { body: { text: "hi" } }))).status, 401); // still need to sign in
+    assert.equal((await (await cfg.GET()).json()).beta, true);
+  } finally { delete process.env.BETA_OPEN; }
+});

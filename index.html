@@ -95,14 +95,28 @@ footer{padding:44px 0 56px;border-top:1px solid var(--ln);color:var(--mu);font-s
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{color:var(--tx)}
 .fine{margin:18px 0 0;font-size:13px;opacity:.8;width:100%}
+.trust{border-block:1px solid var(--ln);background:rgba(255,255,255,.02)}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;padding:18px 0}
+.trust div{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:15px;font-weight:500}
+.trust svg{width:20px;height:20px;color:var(--am);flex:none}
+.card,.step{transition:transform .2s,border-color .2s,background .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,180,0,.45);background:var(--card2)}
+.card{position:relative;overflow:hidden}.card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--am),transparent);opacity:0;transition:opacity .2s}.card:hover::before{opacity:.9}
+.phone.a{animation:fl 7s ease-in-out infinite}.phone.b{animation:fl 7s ease-in-out -3.5s infinite}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,180,0,.5),transparent)}
+.bar{display:none}
+@media(max-width:900px){
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,6,15,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln)}
+ .bar .btn{flex:1}body{padding-bottom:76px}.bar .btn{padding:0 14px;white-space:nowrap;font-size:15px}.bar .btn.sec{flex:0 0 auto}.bar .btn.pri{flex:1}.nav .signin{display:none}.nav .btn.pri{margin-left:auto}}
 @media(max-width:900px){
  .hero{padding:44px 0 36px}.hero .wrap{grid-template-columns:1fr;gap:34px}
  .phones{min-height:480px;max-width:440px;margin-inline:auto;width:100%}
  .grid,.steps{grid-template-columns:1fr}
  .split{grid-template-columns:1fr;gap:36px}.split .phone{order:-1}
- section{padding:60px 0}.nav ul{display:none}.nav .btn{margin-left:auto}
+ section{padding:60px 0}.nav ul{display:none}.nav .btn.pri{margin-left:auto}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -110,7 +124,7 @@ footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{co
 <header class="nav"><div class="wrap">
  <a class="brand" href="/" aria-label="LeadLine home"><img src="/icons/icon-192.png" width="34" height="34" alt="">LeadLine</a>
  <ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#holo">Holo</a></li><li><a href="#faq">FAQ</a></li></ul>
- <a class="btn pri" href="/app">Open the app</a>
+ <a class="btn sec signin" href="/app">Sign in</a><a class="btn pri" href="/app">Create free account</a>
 </div></header>
 
 <main id="main">
@@ -119,13 +133,18 @@ footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{co
   <span class="eyebrow"><i></i>Now in beta</span>
   <h1>The load board and <em>co-pilot</em> built for pilot car drivers.</h1>
   <p class="lead">Find lead, chase and height pole loads. Let Holo read your permit, then follow a Google Maps route built from the roads on it. All from your phone.</p>
-  <div class="cta"><a class="btn pri" href="/app">Open the app</a><a class="btn sec" href="#how">See how it works</a></div>
-  <p class="note">Runs in your phone browser. Nothing to download from an app store.</p>
+  <div class="cta"><a class="btn pri" href="/app">Create free account</a><a class="btn sec" href="#how">See how it works</a></div>
+  <p class="note">Sign in with just your email. We send you a code, so there is no password to remember.</p>
  </div>
  <div class="phones" aria-hidden="false">
   <div class="phone a"><img src="/img/app-board.webp" width="640" height="1385" alt="LeadLine load board showing open lead, chase and height pole loads with miles and pay" fetchpriority="high"></div>
   <div class="phone b"><img src="/img/app-route.webp" width="640" height="1385" alt="Holo permit result with travel window, escort requirements and a Google Maps route link"></div>
  </div>
+</div></div>
+<div class="trust"><div class="wrap">
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email code sign-in. No password.</div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Works on iPhone and Android</div>
+ <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21.1l1.5-7L2 9.3l7-.8z"/></svg>Free during the beta</div>
 </div></div>
 
 <section id="features"><div class="wrap">
@@ -147,7 +166,7 @@ footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{co
  <h2>From permit to route in a minute.</h2>
  <p class="sub">No installs and no setup. Open LeadLine on your phone and start.</p>
  <div class="steps">
-  <div class="step"><h3>Open and sign in</h3><p>Go to LeadLine in your phone browser. Add it to your home screen and it opens like an app.</p></div>
+  <div class="step"><h3>Create your account</h3><p>Create a free account with your email. We send a code, you type it in, and you are in. Add it to your home screen and it opens like an app.</p></div>
   <div class="step"><h3>Scan your permit</h3><p>Take a photo of the permit, or all its pages. Holo reads it and shows what she found and what she could not read.</p></div>
   <div class="step"><h3>Follow the route</h3><p>Tap the Google Maps link, or ask Holo out loud. Check it against the paper permit before you roll.</p></div>
  </div>
@@ -183,7 +202,7 @@ footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{co
   <p class="kicker">Beta</p>
   <h2>Try LeadLine while it is free.</h2>
   <p>We are in beta and still building. Beta drivers get a say in what we build next, and will hear about pricing before it is announced.</p>
-  <div class="cta"><a class="btn pri" href="/app">Open the app</a></div>
+  <div class="cta"><a class="btn pri" href="/app">Create free account</a></div>
  </div>
 </div></section>
 
@@ -202,15 +221,16 @@ footer nav{display:flex;gap:22px}footer a{text-decoration:none}footer a:hover{co
 
 <section><div class="wrap" style="text-align:center">
  <h2>Ready to run smarter?</h2>
- <p class="sub" style="margin-inline:auto">Open LeadLine on your phone and scan your next permit.</p>
- <div class="cta" style="justify-content:center"><a class="btn pri" href="/app">Open the app</a></div>
+ <p class="sub" style="margin-inline:auto">Create your free account in under a minute and scan your next permit.</p>
+ <div class="cta" style="justify-content:center"><a class="btn pri" href="/app">Create free account</a><a class="btn sec" href="/app">Sign in</a></div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
  <a class="brand" href="/"><img src="/icons/icon-192.png" width="30" height="30" alt="">LeadLine</a>
- <nav aria-label="Footer"><a href="/app">Open the app</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+ <nav aria-label="Footer"><a href="/app">Sign in</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
  <p class="fine">&copy; 2026 LeadLine. LeadLine and Holo are aids for pilot car drivers and do not replace your permit, your state's rules, or your own judgment.</p>
 </div></footer>
+<div class="bar"><a class="btn pri" href="/app">Create free account</a><a class="btn sec" href="/app">Sign in</a></div>
 </body>
 </html>
