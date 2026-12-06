@@ -1,0 +1,18 @@
+LeadLine: files that are missing on GitHub
+==========================================
+Upload these into your GitHub repository "leadline", keeping the same folders.
+
+Easy way (Chrome or Edge): on the repo page click Add file > Upload files, then drag the
+folders api, lib and supabase, plus package.json and vercel.json. Commit changes.
+Then open the "public" folder on GitHub > Add file > Upload files, and drag in
+img, icons, .well-known and the loose files (manifest.webmanifest, sw.js, robots.txt, privacy.html, terms.html). Commit.
+
+If dragging a folder does not work (only loose files go up):
+ 1. On GitHub click Add file > Create new file. In the name box type:  api/placeholder.txt
+    (typing the slash creates the folder). Type anything in the box, click Commit changes.
+ 2. Open the new "api" folder on GitHub > Add file > Upload files > drag in the .js files from the api folder. Commit.
+ 3. Repeat for: lib, supabase, public/img, public/icons (use placeholder names like public/img/placeholder.txt).
+ 4. package.json and vercel.json go at the very top level of the repo.
+
+When done, the top of the repo must show: api, lib, public, supabase, package.json, vercel.json.
+Inside public you must see: img, icons, app.html, index.html.
